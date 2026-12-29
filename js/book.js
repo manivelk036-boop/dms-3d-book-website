@@ -68,7 +68,7 @@
 
   function load(c) {
     const ch = chapters[c];
-    if (ch.flow) return Promise.resolve();
+    if (ch.flow || !ch.src) return Promise.resolve(); // Home has no file of its own
     return ch.loading || (ch.loading = fetch(ch.src).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }).then((t) => {
       ch.flow = importers[ch.id](document.adoptNode(new DOMParser().parseFromString(t, 'text/html').documentElement));
     }).catch(() => { // offline or missing: offer the plain page

@@ -3,7 +3,7 @@
 window.DMSPayment = function (changed) {
   var $ = function (id) { return document.getElementById(id); };
   function show(id) { $(id).hidden = false; }
-  fetch('https://script.google.com/macros/s/AKfycbzZnOivAvXiUmkFb8DDuNUqFPC2vAgUDLuJpIS-LQqLaGDpaVkg4MogBaA1tucOFDydUA/exec?action=getPayment').then(function (r) { return r.json(); }).then(function (d) {
+  fetch('https://script.google.com/macros/s/SIMULATED/exec?action=getPayment').then(function (r) { return r.json(); }).then(function (d) {
     if (!d) return;
     if (d.name) $('pay-name').textContent = d.name;
     if (d.upi) { $('pay-upi').textContent = 'UPI ID: ' + d.upi; show('pay-upi'); show('pay-after'); }

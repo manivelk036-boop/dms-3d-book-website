@@ -1,3 +1,6 @@
+> **Non-commercial showcase.** This repository is a design demo of the DMS 3D book website. Payment and admin are simulated in the browser (`js/showcase.js`) and no real service is connected.
+> The official DMS website is https://dms-digital-academy.vercel.app and its source is `dmsdigitalservices1-art/DMS_WEB`. The text below describes the original project.
+
 # DMS_WEB — DMS Digital Marketing Services & Academy
 
 > **Create. Captivate. Convert.**

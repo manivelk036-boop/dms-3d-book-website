@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Panel — DMS Digital Marketing Services &amp; Academy</title>
+  <title>Showcase: Admin Panel — DMS Digital Marketing Services &amp; Academy</title>
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#000000" />
   <link rel="icon" type="image/png" href="assets/dms-icon-192.png" />
@@ -14,6 +14,7 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/showcase.js"></script>
   <style>
     [hidden] { display: none !important; } /* Log Out and the alert bar stay hidden until needed */
     .brand-mark { width: 149px; height: 30px; object-fit: contain; border: 0; border-radius: 0; background: none; }
@@ -21,7 +22,7 @@
   </style>
 </head>
 <body>
-  <header class="site-header">
+  <header class="site-header"><p class="showcase-label" style="margin:0;padding:3px 8px;background:#ffb000;color:#1b0a00;font:700 clamp(9.5px,3vw,11px)/1.35 system-ui,sans-serif;text-align:center">Non-commercial showcase · payment &amp; admin simulated</p>
     <div class="container header-inner">
       <a href="index.html" class="brand-link" aria-label="Back to DMS Public Website">
         <img
@@ -61,7 +62,7 @@
       <section id="login-view" class="auth-card">
         <h1 class="auth-title">Admin <span class="text-gradient">Login</span></h1>
         <p class="auth-subtitle">
-          Enter your admin password. Verification happens securely on the Google Apps Script server.
+          Simulated for this showcase: type anything to look around. Never enter a real password here.
         </p>
 
         <form id="login-form">
@@ -72,7 +73,7 @@
               id="admin-password"
               class="input"
               placeholder="Enter password"
-              autocomplete="current-password"
+              autocomplete="off"
               required
             />
           </div>
@@ -320,8 +321,8 @@
 var n=document.getElementById('pay-name'),u=document.getElementById('pay-upi'),f=document.getElementById('pay-qr-file'),p=document.getElementById('pay-qr-preview'),m=document.getElementById('pay-msg');
 if(cur.name)n.value=cur.name;u.value=cur.upi||'';if(cur.qr){p.src=cur.qr;p.style.display='block'}
 f.onchange=function(){var file=this.files[0];if(!file)return;var r=new FileReader();r.onload=function(){cur.qr=r.result;p.src=r.result;p.style.display='block';m.textContent='QR selected, Upload QR click pannunga'};r.readAsDataURL(file)};
-document.getElementById('pay-save').onclick=async function(){cur.name=n.value;cur.upi=u.value;var pw=prompt('Admin password enter pannunga');if(!pw)return;m.textContent='Uploading...';try{var r=await fetch('https://script.google.com/macros/s/AKfycbzZnOivAvXiUmkFb8DDuNUqFPC2vAgUDLuJpIS-LQqLaGDpaVkg4MogBaA1tucOFDydUA/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'setPayment',token:pw,name:cur.name,upi:cur.upi,qr:cur.qr||''})});var d=await r.json();if(d.ok){localStorage.setItem('dmsPayment',JSON.stringify(cur));m.textContent='✅ Upload Success! Ella mobile-layum Payment page-la QR theriyum.'}else m.textContent='❌ '+(d.error||'Upload failed')}catch(e){m.textContent='❌ Upload failed'}};
-document.getElementById('pay-delete').onclick=async function(){var pw=prompt('Admin password enter pannunga');if(!pw)return;await fetch('https://script.google.com/macros/s/AKfycbzZnOivAvXiUmkFb8DDuNUqFPC2vAgUDLuJpIS-LQqLaGDpaVkg4MogBaA1tucOFDydUA/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'deletePayment',token:pw})});delete cur.qr;localStorage.setItem('dmsPayment',JSON.stringify(cur));p.style.display='none';m.textContent='QR deleted'};})();
+document.getElementById('pay-save').onclick=async function(){cur.name=n.value;cur.upi=u.value;var pw=prompt('Admin password enter pannunga');if(!pw)return;m.textContent='Uploading...';try{var r=await fetch('https://script.google.com/macros/s/SIMULATED/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'setPayment',token:pw,name:cur.name,upi:cur.upi,qr:cur.qr||''})});var d=await r.json();if(d.ok){localStorage.setItem('dmsPayment',JSON.stringify(cur));m.textContent='✅ Upload Success! Ella mobile-layum Payment page-la QR theriyum.'}else m.textContent='❌ '+(d.error||'Upload failed')}catch(e){m.textContent='❌ Upload failed'}};
+document.getElementById('pay-delete').onclick=async function(){var pw=prompt('Admin password enter pannunga');if(!pw)return;await fetch('https://script.google.com/macros/s/SIMULATED/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'deletePayment',token:pw})});delete cur.qr;localStorage.setItem('dmsPayment',JSON.stringify(cur));p.style.display='none';m.textContent='QR deleted'};})();
 </script>
 </body>
 </html>
