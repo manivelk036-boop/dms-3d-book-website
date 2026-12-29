@@ -1,4 +1,4 @@
-/* DMS motion layer: pointer bursts, trails, magnetic buttons, tilt, scroll scenes, hero loader.
+/* DMS motion layer: pointer bursts, trails, magnetic buttons, tilt, scroll scenes, carousel, hero loader.
    Listeners are passive and never cancel taps, typing or scrolling. */
 (function () {
   'use strict';
@@ -8,7 +8,7 @@
   const coarse = matchMedia('(pointer: coarse)').matches;
   const small = coarse || innerWidth < 760;
   const weak = small || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
-  const gsap = window.gsap;
+  const gsap = window.gsap, ST = window.ScrollTrigger;
   const rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
   /* ---------- aurora + dust (CSS only) ---------- */
@@ -137,8 +137,8 @@
     el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') rest(); else off = setTimeout(rest, 480); });
     el.addEventListener('pointercancel', () => { off = setTimeout(rest, 480); });
   }
-  $$('.svc, .pillar-card').forEach((el) => tilt(el, small ? 13 : 10));
-  $$('.mission-card, .hero-logo-card, .soc').forEach((el) => tilt(el, 6));
+  $$('.service-card, .pillar-card').forEach((el) => tilt(el, small ? 13 : 9));
+  $$('.mission-card, .hero-logo-card').forEach((el) => tilt(el, 6));
 
   /* ---------- headline words ---------- */
   function split(el) {
@@ -158,8 +158,9 @@
     return words;
   }
 
-  const motion = gsap && !reduced, book = root.classList.contains('book-on');
-  if (motion && !book) {
+  const motion = gsap && !reduced;
+  if (motion) {
+    if (ST) gsap.registerPlugin(ST);
     const seen = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return; seen.unobserve(e.target);
       gsap.to(e.target._w, { yPercent: 0, rotateX: 0, opacity: 1, duration: 1.05, ease: 'expo.out', stagger: 0.075 });
@@ -176,7 +177,36 @@
     }
   }
 
+  /* ---------- scroll scenes (home) ---------- */
   let hero = null;
+  if (motion && ST && $('#home.hero')) {
+    const rise = (sel, o) => $$(sel).forEach((el) => {
+      const col = Math.round((el.offsetLeft / Math.max(1, el.offsetParent ? el.offsetParent.clientWidth : innerWidth)) * 4);
+      gsap.fromTo(el, { '--ry': o.y + 'px', '--rz': o.z + 'px', '--rx': o.rx + 'deg', '--o': 0 }, {
+        '--ry': '0px', '--rz': '0px', '--rx': '0deg', '--o': 1, ease: 'power2.out',
+        scrollTrigger: { trigger: el.parentElement.children.length > 1 && !small ? el.parentElement : el, start: () => 'top ' + (98 - col * 4) + '%', end: () => 'top ' + (64 - col * 4) + '%', scrub: 0.6 },
+      });
+    });
+    rise('.pillar-card', { y: 90, z: -220, rx: -42 });
+    rise('.service-card', { y: 130, z: -320, rx: -50 });
+    rise('.stat-box', { y: 50, z: -120, rx: -60 });
+    rise('.hero-logo-card', { y: 100, z: -380, rx: -30 });
+    rise('.mission-card', { y: 90, z: -200, rx: -30 });
+    rise('.team-card', { y: 140, z: -420, rx: -34 });
+    const pg = $('.process-grid');
+    gsap.fromTo(pg, { '--p': 0 }, { '--p': 1, ease: 'none', scrollTrigger: { trigger: pg, start: 'top 82%', end: () => (innerWidth >= 960 ? 'top 38%' : 'bottom 62%'), scrub: 0.5 } });
+    $$('.process-card', pg).forEach((el, i) => {
+      const st = () => ({ trigger: innerWidth >= 960 ? pg : el, start: innerWidth >= 960 ? `top ${80 - i * 11}%` : 'top 80%', toggleActions: 'play none none reverse' });
+      gsap.fromTo(el, { '--o': 0, '--ry': '40px' }, { '--o': 1, '--ry': '0px', duration: 0.7, ease: 'expo.out', scrollTrigger: st() });
+      gsap.from($('.process-num', el), { scale: 0, rotation: -90, duration: 0.9, ease: 'back.out(2.2)', scrollTrigger: st() });
+    });
+    gsap.from('.contact-form-card', { y: 110, rotateX: -22, transformPerspective: 1100, opacity: 0, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: '#contact', start: 'top 85%', end: 'top 35%', scrub: 0.6 } });
+    // leaving the hero: letters fall back into depth, copy recedes
+    ST.create({ trigger: '#home', start: 'top top', end: 'bottom top', onUpdate: (s) => { if (hero) hero.scroll(s.progress); } });
+    gsap.to('.hero-content', { y: -50, scale: 0.94, opacity: 0.15, transformOrigin: '50% 100%', ease: 'none', scrollTrigger: { trigger: '.hero-content', start: 'center 32%', end: 'bottom top', scrub: true } });
+    addEventListener('load', () => ST.refresh());
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ST.refresh());
+  }
 
   /* ---------- hero entrance copy ---------- */
   const heroTitle = $('.hero-title');
@@ -187,6 +217,7 @@
     if (root.classList.contains('intro-on')) addEventListener('dms:intro-done', go, { once: true }); else go();
   }
 
+  /* ---------- floating cards ---------- */
   const field = $('#float-field'), stage = $('#hero-stage');
 
   /* ---------- hero letters ---------- */
@@ -219,8 +250,65 @@
         if (root.classList.contains('intro-on')) addEventListener('dms:intro-done', boot, { once: true }); else boot();
       }).catch(fallback);
     };
-    // opened on another chapter: build the 3D letters the first time Home is shown
-    const begin = () => { if (home.clientWidth) start(); else addEventListener('dms:home', start, { once: true }); };
-    if (document.readyState === 'complete') begin(); else addEventListener('load', begin);
+    if (document.readyState === 'complete') start(); else addEventListener('load', start);
+  }
+
+  /* ---------- portfolio carousel ---------- */
+  const ring = $('.portfolio-grid');
+  if (ring) {
+    const cards = $$('.portfolio-card', ring), n = cards.length;
+    ring.classList.add('is-ring'); ring.setAttribute('role', 'group'); ring.setAttribute('aria-label', 'Our Work'); ring.setAttribute('aria-roledescription', 'carousel');
+    let pos = 0, target = 0, vel = 0, raf = 0, last = 0, drag = null, moved = false, frontAtDown = 0;
+    const mod = (a) => ((a % n) + n) % n, off = (i) => mod(i - pos + n / 2) - n / 2, front = () => mod(Math.round(target));
+    const nav = document.createElement('div'); nav.className = 'ring-nav';
+    const mk = (label, html, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', label); b.innerHTML = html; if (cls) b.className = cls; b.addEventListener('click', fn); nav.append(b); return b; };
+    const arrow = (d) => `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="${d}"/></svg>`;
+    mk('Previous', arrow('M15 5l-7 7 7 7'), '', () => to(Math.round(target) - 1));
+    const dots = cards.map((c, i) => mk($('h3', c).textContent.replace('→', '').trim(), '', 'ring-dot', () => goto(i)));
+    mk('Next', arrow('M9 5l7 7-7 7'), '', () => to(Math.round(target) + 1));
+    ring.after(nav);
+
+    function paint() {
+      const w = cards[0].offsetWidth, gap = Math.min(w * 0.74, innerWidth * 0.62);
+      cards.forEach((c, i) => {
+        const o = off(i), a = Math.abs(o), s = c.style;
+        s.transform = `translate3d(${(Math.sin(clamp(o, -1.6, 1.6)) / Math.sin(1)) * gap}px,0,${-a * 270}px) rotateY(${clamp(-o * 40, -70, 70)}deg)`;
+        s.opacity = clamp(2.05 - a * 1.1, 0, 1); s.zIndex = 10 - Math.round(a * 4); s.visibility = a > 1.85 ? 'hidden' : 'visible';
+        s.setProperty('--dim', clamp(a * 0.5, 0, 0.7)); s.pointerEvents = a > 1.4 ? 'none' : '';
+      });
+      const f = front(); dots.forEach((d, i) => d.setAttribute('aria-current', String(i === f)));
+    }
+    function tick(now) {
+      raf = 0; const dt = Math.min((now - last) / 1000, 1 / 30); last = now;
+      if (!drag) { vel += ((target - pos) * 95 - vel * 15) * dt; pos += vel * dt; }
+      if (!drag && Math.abs(target - pos) < 0.0015 && Math.abs(vel) < 0.01) { pos = target; vel = 0; paint(); return; }
+      paint(); raf = requestAnimationFrame(tick);
+    }
+    function run() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+    function to(t) { target = t; if (reduced) { pos = t; vel = 0; paint(); } else { paint(); run(); } }
+    function goto(i) { let d = mod(i - Math.round(target)); if (d > n / 2) d -= n; to(Math.round(target) + d); }
+
+    ring.addEventListener('pointerdown', (e) => { frontAtDown = front(); moved = false; if (e.button) return; drag = { x: e.clientX, p: pos, id: e.pointerId, lx: e.clientX, lt: e.timeStamp, v: 0 }; }, { passive: true });
+    ring.addEventListener('pointermove', (e) => {
+      if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x;
+      if (!moved && Math.abs(dx) < 7) return;
+      if (!moved) { moved = true; ring.classList.add('is-drag'); try { ring.setPointerCapture(e.pointerId); } catch (_) {} }
+      const dt = Math.max(1, e.timeStamp - drag.lt); drag.v = drag.v * 0.6 + ((e.clientX - drag.lx) / dt) * 0.4; drag.lx = e.clientX; drag.lt = e.timeStamp;
+      pos = drag.p - dx / (cards[0].offsetWidth * 0.8); target = pos; run();
+    }, { passive: true });
+    const end = () => { if (!drag) return; const d = drag; drag = null; ring.classList.remove('is-drag'); if (moved) to(clamp(Math.round(pos - d.v * 0.45), Math.round(d.p) - 1, Math.round(d.p) + 1)); };
+    ring.addEventListener('pointerup', end); ring.addEventListener('pointercancel', end);
+    ring.addEventListener('dragstart', (e) => e.preventDefault());
+    ring.addEventListener('click', (e) => {
+      if (moved && e.detail) { e.preventDefault(); moved = false; return; } // end of a swipe, not a tap
+      const i = cards.indexOf(e.target.closest('.portfolio-card'));
+      if (i > -1 && e.detail && i !== frontAtDown) { e.preventDefault(); goto(i); } // side card: bring forward first
+    });
+    ring.addEventListener('focusin', (e) => { if (!e.target.matches(':focus-visible')) return; const i = cards.indexOf(e.target.closest('.portfolio-card')); if (i > -1 && i !== front()) goto(i); });
+    nav.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') to(Math.round(target) - 1); if (e.key === 'ArrowRight') to(Math.round(target) + 1); });
+    addEventListener('resize', paint); paint();
+    if (motion && ST) { // the ring unfolds as it scrolls in
+      gsap.from(ring, { rotateX: 32, z: -500, opacity: 0, transformPerspective: 1300, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: ring, start: 'top 98%', end: 'top 55%', scrub: 0.6 } });
+    }
   }
 })();

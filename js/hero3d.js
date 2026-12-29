@@ -460,7 +460,6 @@ export function createHero(o) {
     pointer(nx, ny) { mouse.tx = nx; mouse.ty = ny; },
     aim(i, x, y) { letters.forEach((l, j) => { l.aim = j === i ? [x, y] : [0, 0]; }); },
     scroll(p) { scroll = p; },
-    snapshot() { try { draw(); const c = document.createElement('canvas'); c.width = canvas.width; c.height = canvas.height; c.getContext('2d').drawImage(canvas, 0, 0); return c; } catch (e) { return null; } },
     stats: () => ({ dpr, quality, drops, live: P.live > 0 }),
   };
 }

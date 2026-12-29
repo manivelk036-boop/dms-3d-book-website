@@ -2,8 +2,6 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <script>/* Direct visits open this section in the book, which reads its content from this file. ?plain shows the page itself. */
-    if (!/[?&]plain\b/.test(location.search)) location.replace('/#posters');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Showcase: Poster &amp; Video Designs | DMS Digital Marketing Services &amp; Academy</title>
   <meta name="description" content="Premium sample poster and promotion video designs by DMS for jewellery, textiles, restaurants, beauty and product brands. DM DMS to get a poster or promotion video for your shop." />
@@ -35,7 +33,7 @@
     .poster-body p { margin:0; opacity:.85; }
     .promo-video-wrap { max-width:900px; margin:0 auto 2.5rem; text-align:center; }
     .promo-video-grid { display:grid; grid-template-columns:1fr; gap:1.25rem; margin-top:1rem; text-align:left; }
-    @media (min-width:720px){ .promo-video-grid{ grid-template-columns:1fr 1fr; } }
+    @media (min-width:720px){ .promo-video-grid{ grid-template-columns:repeat(3,1fr); } }
     .promo-video-card { background:var(--surface); border:1px solid var(--border-orange); border-radius:var(--radius-lg); overflow:hidden; }
     .promo-video-card video { display:block; width:100%; height:auto; background:#000; }
     .poster-note { margin-top:1rem; padding:1rem 1.15rem; border:1px dashed var(--border-orange); border-radius:var(--radius-lg); }
@@ -85,67 +83,34 @@
         </p>
         <div class="promo-video-wrap">
           <span class="section-kicker">Sample Promotion Videos</span>
-          <div class="promo-video-grid"><div class="promo-video-card"><video controls playsinline preload="metadata" poster="assets/videos/sri-deepanchi-amman-gold-bankers-poster.webp" aria-label="Sri Deepanchi Amman Gold Bankers"><source src="assets/videos/sri-deepanchi-amman-gold-bankers.mp4" type="video/mp4" />Your browser does not support video playback.</video><div class="poster-body"><span class="portfolio-tag">Ad Video</span><h2>Sri Deepanchi Amman Gold Bankers</h2><p>Gold loan, gold purchase and gold exchange promotion video design by DMS.</p></div></div> <div class="promo-video-card"><video controls playsinline preload="metadata" poster="assets/posters/image-9f7fbe7a.png" aria-label="Yarn Man Family Christmas Ad Video"><source src="assets/videos/c554909f0fbb4497bc7fcdd1a901935123505b4b524203bb599488a0deb0a12c.mp4" type="video/mp4" />Your browser does not support video playback.</video><div class="poster-body"><span class="portfolio-tag">Ad Video</span><h2>Yarn Man Family Christmas Ad Video</h2><p>Family Christmas ad video sample, made for Instagram Reels, Facebook and WhatsApp.</p></div></div> <div class="promo-video-card"><video controls playsinline preload="metadata" aria-label="Yarn Man Menswear Christmas Ad Video 1"><source src="assets/videos/yarn-man-menswear-christmas-ad-1.mp4" type="video/mp4" />Your browser does not support video playback.</video><div class="poster-body"><span class="portfolio-tag">Ad Video</span><h2>Yarn Man Menswear Christmas Ad Video 1</h2><p>Menswear Christmas ad video sample, made for Instagram Reels, Facebook and WhatsApp.</p></div></div> <div class="promo-video-card"><video controls playsinline preload="metadata" aria-label="Yarn Man Menswear Christmas Ad Video 2"><source src="assets/videos/yarn-man-menswear-christmas-ad-2.mp4" type="video/mp4" />Your browser does not support video playback.</video><div class="poster-body"><span class="portfolio-tag">Ad Video</span><h2>Yarn Man Menswear Christmas Ad Video 2</h2><p>Menswear Christmas ad video sample, made for Instagram Reels, Facebook and WhatsApp.</p></div></div> <div class="promo-video-card"><video controls playsinline preload="metadata" aria-label="DMS Services Ad Video"><source src="assets/videos/dms-services-ad.mp4" type="video/mp4" />Your browser does not support video playback.</video><div class="poster-body"><span class="portfolio-tag">Ad Video</span><h2>DMS Services Ad Video</h2><p>Sample promotion video design by DMS.</p></div></div> <div class="promo-video-card"> <video controls playsinline preload="metadata" aria-label="Mano Computers Ad Video 2"> <source src="assets/videos/mano-computers-ad-2.mp4" type="video/mp4" /> Your browser does not support video playback. </video> <div class="poster-body"><span class="portfolio-tag">Ad Video</span><h2>Mano Computers Ad Video 2</h2><p>Computer sales &amp; service ad video sample, made for Instagram Reels, Facebook and WhatsApp.</p></div> </div>
+          <div class="promo-video-grid">
+            <div class="promo-video-card" style="grid-column:1 / -1;">
+              <video controls playsinline preload="none" width="848" height="478" data-poster="assets/videos/meenatchi-bhavan-family-poster.webp" aria-label="Meenatchi Bhavan Restaurant Promotion Video">
+                <source src="assets/videos/meenatchi-bhavan-restaurant-promotion.mp4" type="video/mp4" />
+                Your browser does not support video playback.
+              </video>
+              <div class="poster-body"><span class="portfolio-tag">Promotion Video</span><h2>Meenatchi Bhavan Restaurant Promotion Video</h2><p>Full restaurant promotion film sample with food, family moments and brand ending.</p></div>
+            </div>
             <div class="promo-video-card">
-              <video controls playsinline preload="metadata" poster="assets/videos/mano-computers-ad-poster.webp" aria-label="Mano Computers Ad Video">
+              <video controls playsinline preload="none" width="720" height="1280" data-poster="assets/videos/mano-computers-ad-poster.webp" aria-label="Mano Computers Ad Video">
                 <source src="assets/videos/mano-computers-ad.mp4" type="video/mp4" />
+                Your browser does not support video playback.
               </video>
               <div class="poster-body"><span class="portfolio-tag">Ad Video</span><h2>Mano Computers Ad Video</h2><p>Computer sales &amp; service ad video sample with presenter, made for Instagram Reels, Facebook and WhatsApp.</p></div>
             </div>
             <div class="promo-video-card">
-              <video controls playsinline preload="metadata" poster="assets/videos/styles-textiles-ad-1-poster.webp" aria-label="Styles Textiles Ad Video 1">
-                <source src="assets/videos/styles-textiles-ad-1.mp4" type="video/mp4" />
-                Your browser does not support video playback.
-              </video>
-              <div class="poster-body">
-                <span class="portfolio-tag">Ad Video</span>
-                <h2>Styles Textiles Ad Video 1</h2>
-                <p>Premium saree shop ad video sample with presenter, made for Instagram Reels, Facebook and WhatsApp.</p>
-              </div>
-            </div>
-            <div class="promo-video-card">
-              <video controls playsinline preload="metadata" poster="assets/videos/styles-textiles-ad-2-poster.webp" aria-label="Styles Textiles Ad Video 2">
-                <source src="assets/videos/styles-textiles-ad-2.mp4" type="video/mp4" />
-                Your browser does not support video playback.
-              </video>
-              <div class="poster-body">
-                <span class="portfolio-tag">Ad Video</span>
-                <h2>Styles Textiles Ad Video 2</h2>
-                <p>Premium saree shop ad video sample with presenter, made for Instagram Reels, Facebook and WhatsApp.</p>
-              </div>
-            </div>
-            <div class="promo-video-card" style="grid-column:1 / -1;">
-              <video controls playsinline preload="metadata" poster="assets/videos/meenatchi-bhavan-restaurant-promotion-poster.webp" aria-label="Meenatchi Bhavan Restaurant Promotion Video">
-                <source src="assets/videos/meenatchi-bhavan-restaurant-promotion.mp4" type="video/mp4" />
-                Your browser does not support video playback.
-              </video>
-              <div class="poster-body">
-                <span class="portfolio-tag">Promotion Video</span>
-                <h2>Meenatchi Bhavan Restaurant Promotion Video</h2>
-                <p>Full restaurant promotion film sample with food, family moments and brand ending.</p>
-              </div>
-            </div>
-            <div class="promo-video-card">
-              <video controls playsinline preload="metadata" poster="assets/videos/saree-shop-promotion-poster.webp" aria-label="Saree Shop Promotion Video">
+              <video controls playsinline preload="none" width="478" height="850" data-poster="assets/videos/saree-shop-promotion-poster.webp" aria-label="Saree Shop Promotion Video">
                 <source src="assets/videos/saree-shop-promotion.mp4" type="video/mp4" />
                 Your browser does not support video playback.
               </video>
-              <div class="poster-body">
-                <span class="portfolio-tag">Promotion Video</span>
-                <h2>Saree Shop Promotion Video</h2>
-                <p>Short shop promotion video sample, made for Instagram Reels, Facebook and WhatsApp.</p>
-              </div>
+              <div class="poster-body"><span class="portfolio-tag">Promotion Video</span><h2>Saree Shop Promotion Video</h2><p>Short shop promotion video sample, made for Instagram Reels, Facebook and WhatsApp.</p></div>
             </div>
             <div class="promo-video-card">
-              <video controls playsinline preload="metadata" poster="assets/videos/styles-textiles-promotion-poster.webp" aria-label="Styles Textiles Promotion Video">
+              <video controls playsinline preload="none" width="478" height="850" data-poster="assets/videos/styles-textiles-promotion-poster.webp" aria-label="Styles Textiles Promotion Video">
                 <source src="assets/videos/styles-textiles-promotion.mp4" type="video/mp4" />
                 Your browser does not support video playback.
               </video>
-              <div class="poster-body">
-                <span class="portfolio-tag">Promotion Video</span>
-                <h2>Styles Textiles Promotion Video</h2>
-                <p>Textile shop walkthrough promotion video sample, made for Instagram Reels, Facebook and WhatsApp.</p>
-              </div>
+              <div class="poster-body"><span class="portfolio-tag">Promotion Video</span><h2>Styles Textiles Promotion Video</h2><p>Textile shop walkthrough promotion video sample, made for Instagram Reels, Facebook and WhatsApp.</p></div>
             </div>
           </div>
         </div>
@@ -165,12 +130,7 @@
 
     <section class="section" style="padding-top:0;">
       <div class="container">
-        <div class="poster-grid" id="poster-grid"><article class="poster-card" data-kind="grocery"><button type="button" data-full="assets/posters/image-1f9fa7a9.png" aria-label="View Muthu Maligai One Stop Shop poster"><img width="900" height="1600" src="assets/posters/image-1f9fa7a9.png" alt="Muthu Maligai One Stop Shop poster design by DMS" loading="lazy" decoding="async" /></button><div class="poster-body"><span class="portfolio-tag">Grocery &amp; Shops</span><h2>Muthu Maligai — One Stop Shop</h2><p>Grocery and daily needs poster design for Muthu Maligai by DMS.</p></div></article><article class="poster-card" data-kind="grocery"><button type="button" data-full="assets/posters/image-4e6c17d7.png" aria-label="View Muthu Maligai Daily Needs poster"><img width="1024" height="1536" src="assets/posters/image-4e6c17d7.png" alt="Muthu Maligai Daily Needs poster design by DMS" loading="lazy" decoding="async" /></button><div class="poster-body"><span class="portfolio-tag">Grocery &amp; Shops</span><h2>Muthu Maligai — Daily Needs</h2><p>Daily needs poster design for Muthu Maligai by DMS.</p></div></article><article class="poster-card" data-kind="textiles"><button type="button" data-full="assets/posters/image-a4f0cae0.png" aria-label="View Yarnman banner"><img width="1494" height="672" src="assets/posters/image-a4f0cae0.png" alt="Yarnman banner" loading="lazy"></button><div class="poster-body"><span class="portfolio-tag">Textiles</span><h2>Yarnman</h2><p>Banner design by DMS.</p></div></article><article class="poster-card" data-kind="textiles"><button type="button" data-full="assets/posters/image-795e64ed.png" aria-label="View Yarnman banner"><img width="1492" height="672" src="assets/posters/image-795e64ed.png" alt="Yarnman banner" loading="lazy"></button><div class="poster-body"><span class="portfolio-tag">Textiles</span><h2>Yarnman</h2><p>Banner design by DMS.</p></div></article> <article class="poster-card" data-kind="finance"><button type="button" data-full="assets/posters/sri-debanchi-amman-gold-bankers-english.webp" aria-label="View Sri Debanchi Amman Gold Bankers poster full size"><img width="1200" height="1200" src="assets/posters/sri-debanchi-amman-gold-bankers-english.webp" alt="Sri Debanchi Amman Gold Bankers poster by DMS" loading="lazy" /></button><div class="poster-body"><span class="portfolio-tag">Finance</span><h2>Sri Debanchi Amman Gold Bankers</h2><p>Gold loan, gold purchase and gold exchange poster design by DMS.</p></div></article> <article class="poster-card" data-kind="finance"><button type="button" data-full="assets/posters/sri-debanchi-amman-gold-bankers-tamil-maroon.webp" aria-label="View Sri Debanchi Amman Gold Bankers — Tamil poster full size"><img width="1097" height="1200" src="assets/posters/sri-debanchi-amman-gold-bankers-tamil-maroon.webp" alt="Sri Debanchi Amman Gold Bankers — Tamil poster by DMS" loading="lazy" /></button><div class="poster-body"><span class="portfolio-tag">Finance</span><h2>Sri Debanchi Amman Gold Bankers — Tamil</h2><p>Tamil gold loan, gold purchase and gold exchange poster design by DMS.</p></div></article> <article class="poster-card" data-kind="finance"><button type="button" data-full="assets/posters/sri-debanchi-amman-gold-bankers-tamil-green.webp" aria-label="View Sri Debanchi Amman Gold Bankers — Tamil Green poster full size"><img width="1125" height="1200" src="assets/posters/sri-debanchi-amman-gold-bankers-tamil-green.webp" alt="Sri Debanchi Amman Gold Bankers — Tamil Green poster by DMS" loading="lazy" /></button><div class="poster-body"><span class="portfolio-tag">Finance</span><h2>Sri Debanchi Amman Gold Bankers — Tamil Green</h2><p>Tamil gold loan, gold purchase and gold exchange poster design by DMS.</p></div></article> <article class="poster-card" data-kind="textiles"><button type="button" data-full="assets/posters/image-9f7fbe7a.png" aria-label="View Yarn Man Family Christmas poster full size"><img width="1214" height="1295" src="assets/posters/image-9f7fbe7a.png" alt="Yarn Man family Christmas poster by DMS" loading="lazy" /></button><div class="poster-body"><span class="portfolio-tag">Textiles</span><h2>Yarn Man — Family Christmas</h2><p>Family Christmas poster design for Yarn Man by DMS.</p></div></article> <article class="poster-card" data-kind="textiles"><button type="button" data-full="assets/posters/image-5e783d79.png" aria-label="View Yarn Man Menswear Christmas poster full size"><img width="1024" height="1536" src="assets/posters/image-5e783d79.png" alt="Yarn Man menswear Christmas poster by DMS" loading="lazy" /></button><div class="poster-body"><span class="portfolio-tag">Textiles</span><h2>Yarn Man — Menswear Christmas</h2><p>Menswear Christmas poster design for Yarn Man by DMS.</p></div></article>
-          <article class="poster-card" data-kind="technology">
-            <button type="button" data-full="assets/posters/mano-computers-shop-open.webp" aria-label="View Mano Computers Shop Open poster full size"><img width="1215" height="1295" src="assets/posters/mano-computers-shop-open.webp" alt="Mano Computers Shop Open poster by DMS" loading="lazy" /></button>
-            <div class="poster-body"><span class="portfolio-tag">Technology</span><h2>Mano Computers — Shop Open</h2><p>Computer sales &amp; service poster for Mano Computers, Idayapatti, Puthanatham, Trichy.</p></div>
-          </article>
-          <article class="poster-card" data-kind="technology">
+        <div class="poster-grid" id="poster-grid"><article class="poster-card" data-kind="grocery"><button type="button" data-full="assets/posters/image-4e6c17d7.png" aria-label="View Muthu Maligai Daily Needs poster"><img width="1024" height="1536" src="assets/posters/image-4e6c17d7.png" alt="Muthu Maligai Daily Needs poster design by DMS" loading="lazy" decoding="async" /></button><div class="poster-body"><span class="portfolio-tag">Grocery &amp; Shops</span><h2>Muthu Maligai — Daily Needs</h2><p>Daily needs poster design for Muthu Maligai by DMS.</p></div></article> <article class="poster-card" data-kind="textiles"><button type="button" data-full="assets/posters/image-9f7fbe7a.png" aria-label="View Yarn Man Family Christmas poster full size"><img width="1214" height="1295" src="assets/posters/image-9f7fbe7a.png" alt="Yarn Man family Christmas poster by DMS" loading="lazy" /></button><div class="poster-body"><span class="portfolio-tag">Textiles</span><h2>Yarn Man — Family Christmas</h2><p>Family Christmas poster design for Yarn Man by DMS.</p></div></article>          <article class="poster-card" data-kind="technology">
             <button type="button" data-full="assets/posters/mano-computers-it-solutions.webp" aria-label="View Mano Computers IT Solutions poster full size"><img width="1199" height="1312" src="assets/posters/mano-computers-it-solutions.webp" alt="Mano Computers Complete IT Solutions poster by DMS" loading="lazy" /></button>
             <div class="poster-body"><span class="portfolio-tag">Technology</span><h2>Mano Computers — IT Solutions</h2><p>Complete IT solutions poster — desktop, laptop, printer, CCTV, website &amp; networking services.</p></div>
           </article>
@@ -209,20 +169,12 @@
             <div class="poster-body"><span class="portfolio-tag">Product Promotion</span><h2>Naturals Aloe Vera</h2><p>Clean natural product poster with a limited-time offer.</p></div>
           </article>
 
-          <article class="poster-card" data-kind="beauty">
-            <button type="button" data-full="assets/posters/abc-hair-solution.webp" aria-label="View ABC Hair Solution poster full size"><img width="900" height="1350" src="assets/posters/abc-hair-solution.webp" alt="ABC Hair Solution keratin hair mask poster sample" loading="lazy" /></button>
-            <div class="poster-body"><span class="portfolio-tag">Beauty</span><h2>ABC Hair Solution</h2><p>Premium hair-care product poster with benefits and offer.</p></div>
-          </article>
 
           <article class="poster-card" data-kind="jewellery">
             <button type="button" data-full="assets/posters/golden-heritage-jewellers.webp" aria-label="View Golden Heritage Jewellers poster full size"><img width="900" height="900" src="assets/posters/golden-heritage-jewellers.webp" alt="Golden Heritage Jewellers pure gold poster sample" loading="lazy" /></button>
             <div class="poster-body"><span class="portfolio-tag">Jewellery</span><h2>Golden Heritage Jewellers</h2><p>Pure gold collection poster with trust and offer details.</p></div>
           </article>
 
-          <article class="poster-card" data-kind="beauty">
-            <button type="button" data-full="assets/posters/naturals-tea-tree.webp" aria-label="View Naturals Tea Tree poster full size"><img width="900" height="900" src="assets/posters/naturals-tea-tree.webp" alt="Naturals Tea Tree face wash product poster sample" loading="lazy" /></button>
-            <div class="poster-body"><span class="portfolio-tag">Product Promotion</span><h2>Naturals Tea Tree</h2><p>Bold face-wash product poster made to stop the scroll.</p></div>
-          </article>
         </div>
 
         <p class="poster-note"><strong>Note:</strong> SMH Computers Center is real DMS customer work. The other posters are sample designs created to show DMS poster styles; their shop names, offers, addresses and phone numbers are sample details.</p>
@@ -260,6 +212,18 @@
       }
       var year = document.getElementById('footer-year');
       if (year) year.textContent = new Date().getFullYear();
+
+      // video thumbnails load only when nearly on screen; the video itself loads only when played
+      var clips = document.querySelectorAll('video[data-poster]');
+      function thumb(v) { v.poster = v.getAttribute('data-poster'); }
+      if ('IntersectionObserver' in window) {
+        var near = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { near.unobserve(e.target); thumb(e.target); } });
+        }, { rootMargin: '400px 0px' });
+        clips.forEach(function (v) { near.observe(v); });
+      } else clips.forEach(thumb);
+      // playing one video pauses the others
+      clips.forEach(function (v) { v.addEventListener('play', function () { clips.forEach(function (o) { if (o !== v) o.pause(); }); }); });
 
       var buttons = document.querySelectorAll('.poster-filter-btn');
       var cards = document.querySelectorAll('.poster-card');

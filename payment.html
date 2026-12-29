@@ -2,8 +2,6 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <script>/* Direct visits open this section in the book, which reads its content from this file. ?plain shows the page itself. */
-    if (!/[?&]plain\b/.test(location.search)) location.replace('/#payment');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Showcase: Payment | DMS Digital Marketing Services &amp; Academy</title>
   <meta name="description" content="Premium sample poster and promotion video designs by DMS for jewellery, textiles, restaurants, beauty and product brands. DM DMS to get a poster or promotion video for your shop." />
@@ -58,8 +56,27 @@
 <p id="pay-upi" hidden></p>
 <p id="pay-after" hidden>After payment, send the screenshot on WhatsApp for confirmation &amp; invoice.</p>
 <p><a href="policies.html">Policies &amp; Terms</a></p></div></div></section></main>
-<script src="js/payment.js"></script>
-<script>DMSPayment();</script>
+<script>
+/* The page says "unavailable" by default. Payment details appear only when the admin has
+   configured them, and the QR only after its image has really loaded. */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function show(id) { $(id).hidden = false; }
+  fetch('https://script.google.com/macros/s/SIMULATED/exec?action=getPayment').then(function (r) { return r.json(); }).then(function (d) {
+    if (!d) return;
+    if (d.name) $('pay-name').textContent = d.name;
+    if (d.upi) { $('pay-upi').textContent = 'UPI ID: ' + d.upi; show('pay-upi'); show('pay-after'); }
+    if (!d.qr) return;
+    var img = $('pay-qr');
+    img.onload = function () {
+      if (!img.naturalWidth) return;
+      $('pay-soon').hidden = true; $('pay-card').dataset.state = 'ready';
+      show('pay-qr'); show('pay-scan'); show('pay-after');
+    };
+    img.src = d.qr;
+  }).catch(function () { /* stays unavailable */ });
+})();
+</script>
 <script>
 (function () {
   var toggle = document.getElementById('nav-toggle'), nav = document.getElementById('site-nav');

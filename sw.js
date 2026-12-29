@@ -1,5 +1,5 @@
-const CACHE = 'dms-showcase-v1';
-const CORE = ['/', '/posters', '/payment', '/policies', '/manifest.json', '/css/styles.css', '/css/cinema.css', '/css/book.css', '/js/book.js', '/js/payment.js', '/js/showcase.js', '/js/app.js', '/js/fx.js', '/assets/dms-logo.svg', '/assets/dms-icon-192.png'];
+const CACHE = 'dms-showcase-v2';
+const CORE = ['/', '/posters', '/payment', '/policies', '/manifest.json', '/css/styles.css', '/css/cinema.css', '/js/showcase.js', '/js/app.js', '/js/fx.js', '/assets/dms-logo.svg', '/assets/dms-icon-192.png'];
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)).then(() => self.skipWaiting()));
 });

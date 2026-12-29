@@ -143,7 +143,6 @@
   }
 
   function bindScrollEffects() {
-    if (document.documentElement.classList.contains('book-on')) return; // the book marks the current section itself
     const navLinks = Array.from(document.querySelectorAll('.site-nav a[href^="#"]'));
     const sections = navLinks
       .map(function (link) {

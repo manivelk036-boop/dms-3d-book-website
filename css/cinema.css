@@ -358,3 +358,26 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
   .flip-inner { transition: none !important; }
 }
+
+/* services without a description do not need the full card height on phones */
+@media (max-width: 719px) { .service-card:not(:has(.service-desc)) { min-height: 0; } }
+
+/* Safari can leave the back of a turned team card visible (mirrored), so the faces also swap half-way */
+.flip-face { transition: visibility 0s 0.24s; }
+.flip-back, .flipped .flip-face:not(.flip-back) { visibility: hidden; }
+.flipped .flip-back { visibility: visible; }
+/* Safari collapses the fallback letters without an explicit ratio */
+html:not(.gl-on) .letter-d { aspect-ratio: 144.74 / 100; }
+html:not(.gl-on) .letter-m, html:not(.gl-on) .letter-s { aspect-ratio: 155.59 / 100; }
+
+/* social icons in the contact section */
+.soc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 8px; margin-top: 1.75rem; max-width: 520px; }
+.soc { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; color: var(--text); text-align: center; text-decoration: none; }
+.soc-tile { display: grid; place-items: center; width: 58px; height: 58px; color: #fff; border: 1px solid rgba(255, 217, 140, 0.55); box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3); transition: translate 0.35s var(--ease-out), filter 0.2s; }
+.soc-tile b { font: 800 1.15rem/1 var(--font-display); letter-spacing: -0.04em; }
+.soc:hover .soc-tile, .soc:active .soc-tile { translate: 0 -4px; filter: brightness(1.15); }
+.soc:focus-visible { outline: 2px solid #ffd98c; outline-offset: 4px; }
+.soc-name { font-size: 0.84rem; font-weight: 600; line-height: 1.15; }
+@media (prefers-reduced-motion: reduce) { .soc-tile { transition: none; } }
+@media (max-width: 479px) { .soc-name { font-size: 0.75rem; } }
+@media (max-width: 359px) { .soc-name { font-size: 0.66rem; } .soc-grid { column-gap: 6px; } }
