@@ -23,7 +23,7 @@
       ]
     },
     {
-      "source": "/(admin|payment-admin|payment)",
+      "source": "/(admin|payment-admin|payment)(/?)",
       "headers": [
         {
           "key": "X-Robots-Tag",
